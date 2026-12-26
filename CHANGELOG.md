@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.4
+
+### Security
+
+- Import tools no longer include file content in JSON parse errors (partial local file disclosure). Reported by Tongzhao Liu.
+
 ## 0.14.0
 
 ### Features

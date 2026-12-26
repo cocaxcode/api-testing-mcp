@@ -471,7 +471,7 @@ export function registerUtilityTools(server: McpServer, storage: Storage): void 
         }
 
         const raw = await readFile(filePath, 'utf-8')
-        const bundle = JSON.parse(raw)
+        const bundle = parseImportJson(raw)
 
         if (bundle._format !== 'api-testing-mcp' || !Array.isArray(bundle.requests)) {
           return {
@@ -692,7 +692,7 @@ export function registerUtilityTools(server: McpServer, storage: Storage): void 
 
         for (const filePath of filePaths) {
           const raw = await readFile(filePath, 'utf-8')
-          const bundle = JSON.parse(raw)
+          const bundle = parseImportJson(raw)
 
           if (bundle._format !== 'api-testing-mcp' || !bundle.environment) {
             results.push(`${filePath}: formato no válido, omitido.`)
@@ -880,7 +880,7 @@ export function registerUtilityTools(server: McpServer, storage: Storage): void 
     async (params) => {
       try {
         const raw = await readFile(params.file, 'utf-8')
-        const collection = JSON.parse(raw)
+        const collection = parseImportJson(raw)
 
         if (!collection.item || !Array.isArray(collection.item)) {
           return {
@@ -971,7 +971,7 @@ export function registerUtilityTools(server: McpServer, storage: Storage): void 
     async (params) => {
       try {
         const raw = await readFile(params.file, 'utf-8')
-        const postmanEnv = JSON.parse(raw)
+        const postmanEnv = parseImportJson(raw)
 
         if (!postmanEnv.values || !Array.isArray(postmanEnv.values)) {
           return {
@@ -1126,6 +1126,18 @@ export function registerUtilityTools(server: McpServer, storage: Storage): void 
 }
 
 // ── Native export/import helpers ──
+
+/**
+ * Parsea un archivo importado sin reenviar el SyntaxError nativo: incluye un extracto
+ * del contenido y filtraria el principio de cualquier archivo que se intente importar.
+ */
+function parseImportJson(raw: string) {
+  try {
+    return JSON.parse(raw)
+  } catch {
+    throw new Error('El archivo no es un JSON válido.')
+  }
+}
 
 /**
  * Find a file by name: explicit path > .atm/ > cwd

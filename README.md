@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/tests-180-brightgreen?style=flat-square" alt="180 tests" />
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node" />
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="License" /></a>
+  <a href="https://serverdex.io/server/io-github-cocaxcode-api-testing-mcp?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="API Testing MCP — listed on Serverdex" width="123" height="20" /></a>
 </p>
 
 <p align="center">
